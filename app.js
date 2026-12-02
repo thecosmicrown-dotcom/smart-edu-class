@@ -55,16 +55,4 @@ function wirePage(){
 function go(page){state.page=page;renderNav();renderPage()}
 function openModal(title,desc,placeholder,action,callback){$("#modalRoot").innerHTML=`<div class="modal-backdrop"><div class="modal"><h3>${title}</h3><p>${desc}</p><input id="modalInput" placeholder="${placeholder}"><div class="modal-actions"><button class="secondary-btn" id="cancelModal">Batal</button><button class="primary-btn" id="confirmModal">${action}</button></div></div></div>`;$("#cancelModal").onclick=()=>$("#modalRoot").innerHTML="";$("#confirmModal").onclick=()=>{let v=$("#modalInput").value.trim();$("#modalRoot").innerHTML="";callback(v)}} 
 function openExam(){let questions=[{q:"Berapakah hasil 12 × 8?",a:["86","96","108"],correct:1},{q:"Hasil dari 100 ÷ 4 adalah ...",a:["20","25","40"],correct:1},{q:"Bilangan prima terkecil adalah ...",a:["1","2","3"],correct:1}];let idx=0,score=0;function draw(){let q=questions[idx];$("#modalRoot").innerHTML=`<div class="modal-backdrop"><div class="modal"><p class="eyebrow">TRYOUT MATEMATIKA · DEMO</p><h3>Soal ${idx+1} dari ${questions.length}</h3><p>${q.q}</p>${q.a.map((a,i)=>`<button class="secondary-btn" style="display:block;width:100%;margin:8px 0;text-align:left" data-answer="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div></div>`;document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{if(+b.dataset.answer===q.correct)score++;idx++;if(idx<questions.length)draw();else{$("#modalRoot").innerHTML=`<div class="modal-backdrop"><div class="modal"><h3>Ujian selesai! 🎉</h3><p>Skor demo kamu: <b>${Math.round(score/questions.length*100)}</b></p><button class="primary-btn" id="finishExam">Selesai</button></div></div>`;$("#finishExam").onclick=()=>{$("#modalRoot").innerHTML="";toast("Hasil ujian demo tersimpan di layar.")}}})}draw()}
-async function testSupabase() {
-  const { data, error } = await supabase
-    .from("subjects")
-    .select("id")
-    .limit(1);
 
-  if (error) {
-    alert("Koneksi gagal: " + error.message);
-  } else {
-    alert("Supabase berhasil terhubung!");
-  }
-}
-testSupabase();
