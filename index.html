@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2878d0">
+  <title>SMART EDU CLASS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <section id="loginView" class="login-shell">
+      <div class="login-art">
+        <div class="brand-mark">✦</div>
+        <div class="brand-name">SMART EDU <b>CLASS</b></div>
+        <p class="tagline">Belajar lebih cerdas, raih masa depan gemilang.</p>
+        <div class="art-books"><span>📘</span><span>📙</span><span>📗</span><span>✏️</span></div>
+      </div>
+      <form id="loginForm" class="login-card">
+        <div class="mobile-brand"><span class="brand-mark small">✦</span><b>SMART EDU CLASS</b></div>
+        <p class="eyebrow">SELAMAT DATANG</p>
+        <h1>Masuk ke akunmu</h1>
+        <p class="muted">Pilih peran untuk mencoba prototype dashboard.</p>
+        <label for="roleSelect">Masuk sebagai</label>
+        <select id="roleSelect">
+          <option value="siswa">Siswa</option>
+          <option value="guru">Guru</option>
+          <option value="admin">Admin</option>
+        </select>
+        <label for="nameInput">Nama pengguna</label>
+        <input id="nameInput" type="text" placeholder="Contoh: Alya Putri" value="Alya Putri" required>
+        <label for="passwordInput">Kata sandi</label>
+        <div class="password-wrap"><input id="passwordInput" type="password" placeholder="Masukkan kata sandi" value="belajar123" required><button type="button" id="togglePassword" class="eye-btn" aria-label="Tampilkan kata sandi">◉</button></div>
+        <button class="primary-btn full" type="submit">Masuk <span>→</span></button>
+        <div class="login-note"><span>🔒</span> Prototype demo — gunakan data contoh apa saja.</div>
+        <p class="register-line">Belum punya akun? <button type="button" class="text-btn" id="showRegister">Daftar di sini</button></p>
+      </form>
+    </section>
+
+    <section id="registerView" class="login-shell hidden">
+      <div class="login-art">
+        <div class="brand-mark">✦</div><div class="brand-name">SMART EDU <b>CLASS</b></div>
+        <p class="tagline">Satu langkah kecil untuk masa depan yang hebat.</p>
+        <div class="art-books"><span>📚</span><span>⭐</span><span>🎓</span></div>
+      </div>
+      <form id="registerForm" class="login-card">
+        <div class="mobile-brand"><span class="brand-mark small">✦</span><b>SMART EDU CLASS</b></div>
+        <p class="eyebrow">GABUNG BERSAMA KAMI</p><h1>Buat akun baru</h1>
+        <p class="muted">Isi data untuk mencoba alur pendaftaran.</p>
+        <label>Nama lengkap</label><input id="regName" required placeholder="Nama lengkap">
+        <label>Email</label><input id="regEmail" type="email" required placeholder="nama@email.com">
+        <label>Daftar sebagai</label>
+        <select id="regRole"><option value="siswa">Siswa</option><option value="guru">Guru</option></select>
+        <label>Kata sandi</label><input id="regPassword" type="password" required minlength="6" placeholder="Minimal 6 karakter">
+        <button class="primary-btn full" type="submit">Buat akun <span>→</span></button>
+        <p class="register-line">Sudah punya akun? <button type="button" class="text-btn" id="showLogin">Masuk</button></p>
+      </form>
+    </section>
+
+    <section id="appView" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="side-brand"><span class="brand-mark small">✦</span><div><b>SMART EDU</b><small>CLASS</small></div></div>
+        <div class="side-profile"><div class="avatar" id="sideAvatar">A</div><div><b id="sideName">Alya Putri</b><small id="sideRole">Siswa</small></div></div>
+        <nav id="sideNav" class="side-nav"></nav>
+        <button class="logout-btn" id="logoutBtn">↪ Keluar</button>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+          <div><span class="top-eyebrow">SMART EDU CLASS</span><h2 id="pageTitle">Beranda</h2></div>
+          <button class="notification" id="notifyBtn" aria-label="Notifikasi">♧<i></i></button>
+          <div class="top-avatar" id="topAvatar">A</div>
+        </header>
+        <div class="content" id="content"></div>
+        <nav class="mobile-nav" id="mobileNav"></nav>
+      </main>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="modalRoot"></div>
+  <script src="app.js"></script>
+</body>
+</html>
