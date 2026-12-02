@@ -1,6 +1,6 @@
-const SUPABASE_URL = "https://zuuzrudntfznajsntgsf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_j848GSl6_VJP_sS3nmSqGw_OEY6m1iK";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+//const SUPABASE_URL = "https://zuuzrudntfznajsntgsf.supabase.co";
+//const SUPABASE_KEY = "sb_publishable_j848GSl6_VJP_sS3nmSqGw_OEY6m1iK";
+//const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = (s) => document.querySelector(s);
 const state = { role:"siswa", name:"Alya Putri", page:"dashboard", attendance:{}, students:[
   {name:"Alya Putri",klass:"SMP 7A",status:"Aktif"},
